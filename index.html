@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Album - Abdussalam & Khadija, Ibrahim & Aisha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-gold: #F4E4B7;
+            --dark-bg: #0a0a0a;
+            --light-bg: #1a1a1a;
+            --text-light: #f5f5f5;
+            --text-gray: #aaa;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.7)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .wedding-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary-gold);
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+        }
+
+        .couples-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .couple-card {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .couple-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+        }
+
+        .couple-card h3 {
+            color: var(--primary-gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .couple-card p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Event Schedule */
+        .events-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .event-card {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            border-left: 5px solid var(--primary-gold);
+            transition: background 0.3s;
+        }
+
+        .event-card:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .event-card h4 {
+            color: var(--secondary-gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .event-card p {
+            color: var(--text-gray);
+            margin-bottom: 8px;
+        }
+
+        .event-card .date {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--primary-gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s, box-shadow 0.5s;
+            cursor: pointer;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .photo-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s;
+        }
+
+        .photo-item:hover .photo-info {
+            transform: translateY(0);
+        }
+
+        .photo-name {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .photo-caption {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .photo-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .photo-item:hover .photo-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(10, 10, 10, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-gold);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        .delete-btn {
+            color: #ff6b6b;
+        }
+
+        .delete-btn:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .lightbox-info {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .lightbox-name {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            color: var(--primary-gold);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--secondary-gold);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: var(--primary-gold);
+            cursor: pointer;
+            padding: 0 20px;
+            transition: color 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            color: var(--secondary-gold);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-text {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .photo-count {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .wedding-title {
+                font-size: 3rem;
+            }
+            
+            .couples-container, .events-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .lightbox-nav, .lightbox-close {
+                font-size: 2rem;
+            }
+            
+            .lightbox-content {
+                max-width: 95%;
+                max-height: 70%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wedding-title {
+                font-size: 2.5rem;
+            }
+            
+            .couple-card, .event-card {
+                width: 100%;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-item {
+                height: 250px;
+            }
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px dashed var(--primary-gold);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-section:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--secondary-gold);
+        }
+
+        .upload-section h3 {
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .clear-btn {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+        }
+
+        .clear-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        /* Admin Login Modal */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-login {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 40px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary-gold);
+            text-align: center;
+        }
+
+        .admin-login h3 {
+            color: var(--primary-gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .admin-login p {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .admin-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+        }
+
+        .admin-btn {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .admin-btn.cancel {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+        }
+
+        .admin-btn.cancel:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        /* Admin access button */
+        .admin-access-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .admin-access-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        .admin-logout-btn {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .admin-logout-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Couples Info -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="wedding-title">Wedding Album</h1>
+                <p class="subtitle">Celebrating the Union of Two Beautiful Couples</p>
+                
+                <div class="couples-container">
+                    <div class="couple-card">
+                        <h3>Couple 1</h3>
+                        <p><strong>ABDUSSALAM</strong> (Abubakar Abdullahi - Abba D Hotoro) & <strong>KHADIJA</strong> (Muhammad Kabir - Bara’atu)</p>
+                    </div>
+                    
+                    <div class="couple-card">
+                        <h3>Couple 2</h3>
+                        <p><strong>IBRAHIM</strong> (Abubakar Abdullahi - Tela) & <strong>AISHA</strong> (Haruna Isma’il)</p>
+                    </div>
+                </div>
+                
+                <div class="events-container">
+                    <div class="event-card">
+                        <h4>First Event</h4>
+                        <p class="date">Friday 26 December, 2025</p>
+                        <p>Time: 2:00pm</p>
+                        <p>Venue: Masallacin Sama (Jibwis), Giade Bauchi State.</p>
+                    </div>
+                    
+                    <div class="event-card">
+                        <h4>Second Event</h4>
+                        <p class="date">Saturday 27 December, 2025</p>
+                        <p>Time: 11:00am</p>
+                        <p>Venue: Chiranchi Geza Masallacin Imamu Malik</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Access Button -->
+    <button class="admin-access-btn" id="adminAccessBtn" onclick="openAdminModal()">
+        <i class="fas fa-user-shield"></i> Admin
+    </button>
+
+    <!-- Admin Access Button -->
+    <button class="admin-access-btn" id="adminAccessBtn" onclick="openAdminModal()">
+        <i class="fas fa-user-shield"></i> Admin
+    </button>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                   
+
+                </div>
+            <h1 class="section-title">Wedding Moments</h1>
+            
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> Add Your Photos</h3>
+                    <button class="admin-logout-btn" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">Click to select photos or drag and drop them here</p>
+                <input type="file" id="photoInput" class="upload-input" multiple accept="image/*">
+                <button class="upload-btn" onclick="document.getElementById('photoInput').click();">Choose Photos</button>
+                
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Photos</button>
+                <button class="filter-btn" data-filter="couple1">Abdussalam & Khadija</button>
+                <button class="filter-btn" data-filter="couple2">Ibrahim & Aisha</button>
+                <button class="filter-btn" data-filter="ceremony">Ceremony</button>
+                <button class="filter-btn" data-filter="reception">Reception</button>
+            </div>
+            
+            <div class="gallery" id="photoGallery">
+                <!-- Photos will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="closeLightbox">&times;</span>
+        <div class="lightbox-nav lightbox-prev" id="prevPhoto"><i class="fas fa-chevron-left"></i></div>
+        <div class="lightbox-nav lightbox-next" id="nextPhoto"><i class="fas fa-chevron-right"></i></div>
+        <img class="lightbox-content" id="lightboxImg">
+        <div class="lightbox-info">
+            <h3 class="lightbox-name" id="lightboxName"></h3>
+            <p class="photo-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">A beautiful collection of moments from the wedding celebrations of Abdussalam & Khadija and Ibrahim & Aisha</p>
+            <p class="footer-text">Total Photos: <span class="photo-count" id="photoCount">100+</span></p>
+            <p class="footer-text">© 2025 Wedding Album | All rights reserved Mai Dara Family</p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-login">
+            <h3><i class="fas fa-lock"></i> Admin Access</h3>
+            <p>Enter the admin password to access photo upload features</p>
+            <input type="password" id="adminPassword" class="admin-input" placeholder="Enter password" onkeypress="handleEnterKey(event)">
+            <button class="admin-btn" onclick="checkAdminPassword()">Login</button>
+            <button class="admin-btn cancel" onclick="closeAdminModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Admin password (you can change this to any password you want)
+        const ADMIN_PASSWORD = 'wedding2025';
+        const ADMIN_SESSION_KEY = 'weddingAdminSession';
+        
+        // Check if admin is logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminSession();
+        });
+        
+        // Admin authentication functions
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.add('active');
+            document.getElementById('adminPassword').focus();
+        }
+        
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        function handleEnterKey(event) {
+            if (event.key === 'Enter') {
+                checkAdminPassword();
+            }
+        }
+        
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                // Set admin session
+                localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                closeAdminModal();
+                showUploadSection();
+                showNotification('Admin access granted! You can now upload photos.');
+                window.renderPhotos(currentFilter);
+            } else {
+                showNotification('Incorrect password. Please try again.', 'error');
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+        
+        function checkAdminSession() {
+            const isAdmin = localStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+            if (isAdmin) {
+                showUploadSection();
+            }
+        }
+        
+        function showUploadSection() {
+            document.getElementById('uploadSection').style.display = 'block';
+            document.getElementById('adminAccessBtn').style.display = 'none';
+        }
+        
+        function logoutAdmin() {
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+            document.getElementById('uploadSection').style.display = 'none';
+            document.getElementById('adminAccessBtn').style.display = 'block';
+            showNotification('Logged out successfully.');
+            window.renderPhotos(currentFilter);
+        }
+        
+        // Storage key for local photos
+        const STORAGE_KEY = 'weddingPhotoData';
+        
+        // Sample photo data - in a real scenario, this would come from a database or API
+        const defaultPhotoData = [
+            { id: 1, src: "https://drive.google.com/uc?export=view&id=1sGpANZAln7Jh9jdIeZFaOx4Pls2KtqHj", name: "SADIQ & HARUNA (amir)", caption: "The Grandchildren of mai dara", category: ["couple1", "ceremony"] },
+            
+            // Add more photos as needed - in a real app, you would have 100+ here
+        ];
+
+        let photoData = [];
+
+        let currentFilter = 'all';
+
+        // Initialize gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            const gallery = document.getElementById('photoGallery');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxName = document.getElementById('lightboxName');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const closeLightbox = document.getElementById('closeLightbox');
+            const prevPhoto = document.getElementById('prevPhoto');
+            const nextPhoto = document.getElementById('nextPhoto');
+            const photoCount = document.getElementById('photoCount');
+            const photoInput = document.getElementById('photoInput');
+            const uploadSection = document.getElementById('uploadSection');
+            
+            let currentPhotoIndex = 0;
+            
+            // Load photos from storage or use defaults
+            loadPhotos();
+            
+            // Display photo count
+            photoCount.textContent = photoData.length + "+";
+            
+            // Drag and drop functionality
+            uploadSection.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadSection.style.background = 'rgba(212, 175, 55, 0.25)';
+            });
+            
+            uploadSection.addEventListener('dragleave', () => {
+                uploadSection.style.background = 'rgba(212, 175, 55, 0.1)';
+            });
+            
+            uploadSection.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadSection.style.background = 'rgba(212, 175, 55, 0.1)';
+                handleFileSelect(e.dataTransfer.files);
+            });
+            
+            // File input change event
+            photoInput.addEventListener('change', (e) => {
+                handleFileSelect(e.target.files);
+            });
+            
+            // Function to handle file selection
+            function handleFileSelect(files) {
+                Array.from(files).forEach(file => {
+                    if (file.type.startsWith('image/')) {
+                        if (file.size > 10 * 1024 * 1024) {
+                            showNotification(`Image "${file.name}" is too large. Maximum size is 10MB.`);
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            if (!event.target.result) {
+                                showNotification(`Failed to read "${file.name}". File may be corrupted.`);
+                                return;
+                            }
+                            try {
+                                const newPhoto = {
+                                    id: Date.now() + Math.random(),
+                                    src: event.target.result,
+                                    name: file.name.split('.')[0],
+                                    caption: "Added on " + new Date().toLocaleDateString(),
+                                    category: ["reception"] // Default category
+                                };
+                                photoData.push(newPhoto);
+                                savePhotos();
+                                photoCount.textContent = photoData.length + "+";
+                                renderPhotos(currentFilter);
+                                showNotification(`Photo "${newPhoto.name}" added successfully!`);
+                            } catch (e) {
+                                showNotification(`Failed to upload "${file.name}". File may be too large or corrupted.`);
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+                // Reset the input
+                photoInput.value = '';
+            }
+            
+            // Function to render photos
+            function renderPhotos(filter = 'all') {
+                gallery.innerHTML = '';
+                
+                const filteredPhotos = filter === 'all' 
+                    ? photoData 
+                    : photoData.filter(photo => photo.category.includes(filter));
+                
+                if (filteredPhotos.length === 0) {
+                    gallery.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-gray); padding: 40px;">No photos found in this category.</p>';
+                    return;
+                }
+                
+                filteredPhotos.forEach((photo, index) => {
+                    const photoElement = document.createElement('div');
+                    photoElement.className = 'photo-item';
+                    photoElement.dataset.index = index;
+                    photoElement.dataset.id = photo.id;
+                    
+                    photoElement.innerHTML = `
+                        <img src="${photo.src}" alt="${photo.name}" loading="lazy">
+                        <div class="photo-info">
+                            <h4 class="photo-name">${photo.name}</h4>
+                            <p class="photo-caption">${photo.caption}</p>
+                        </div>
+                        <div class="photo-actions">
+                            <div class="action-btn zoom-btn" title="Zoom">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                            <div class="action-btn download-btn" title="Download">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            ${photo.id > 1000000000000 && localStorage.getItem(ADMIN_SESSION_KEY) === 'true' ? '<div class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></div>' : ''}
+                        </div>
+                    `;
+                    
+                    gallery.appendChild(photoElement);
+                    
+                    // Add event listeners to the new photo
+                    const imgElement = photoElement.querySelector('img');
+                    const zoomBtn = photoElement.querySelector('.zoom-btn');
+                    const downloadBtn = photoElement.querySelector('.download-btn');
+                    
+                    // Click on image or zoom button to open lightbox
+                    [imgElement, zoomBtn].forEach(element => {
+                        element.addEventListener('click', () => {
+                            openLightbox(filteredPhotos, index);
+                        });
+                    });
+                    
+                    // Download button
+                    downloadBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        downloadImage(photo.src, `${photo.name.replace(/\s+/g, '_')}_wedding_photo.jpg`);
+                    });
+                    
+                    // Delete button
+                    const deleteBtn = photoElement.querySelector('.delete-btn');
+                    if (deleteBtn) {
+                        deleteBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            if (confirm('Are you sure you want to delete this photo?')) {
+                                photoData = photoData.filter(p => p.id !== photo.id);
+                                savePhotos();
+                                photoCount.textContent = photoData.length + "+";
+                                renderPhotos(currentFilter);
+                                showNotification('Photo deleted successfully!');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            window.renderPhotos = renderPhotos;
+            
+            // Initial render
+            renderPhotos();
+            
+            // Filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Apply filter
+                    currentFilter = button.dataset.filter;
+                    renderPhotos(currentFilter);
+                });
+            });
+            
+            // Lightbox functions
+            function openLightbox(photos, index) {
+                currentPhotoIndex = index;
+                updateLightbox(photos[index]);
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeLightboxFunc() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            function updateLightbox(photo) {
+                lightboxImg.src = photo.src;
+                lightboxName.textContent = photo.name;
+                lightboxCaption.textContent = photo.caption;
+            }
+            
+            function navigateLightbox(direction, photos = photoData) {
+                const filteredPhotos = currentFilter === 'all' 
+                    ? photos 
+                    : photos.filter(photo => photo.category.includes(currentFilter));
+                
+                if (direction === 'next') {
+                    currentPhotoIndex = (currentPhotoIndex + 1) % filteredPhotos.length;
+                } else {
+                    currentPhotoIndex = (currentPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+                }
+                
+                updateLightbox(filteredPhotos[currentPhotoIndex]);
+            }
+            
+            // Lightbox event listeners
+            closeLightbox.addEventListener('click', closeLightboxFunc);
+            
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightboxFunc();
+                }
+            });
+            
+            prevPhoto.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigateLightbox('prev');
+            });
+            
+            nextPhoto.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigateLightbox('next');
+            });
+            
+            // Keyboard navigation for lightbox
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                
+                if (e.key === 'Escape') {
+                    closeLightboxFunc();
+                } else if (e.key === 'ArrowLeft') {
+                    navigateLightbox('prev');
+                } else if (e.key === 'ArrowRight') {
+                    navigateLightbox('next');
+                }
+            });
+            
+            // Download image function - Works with both external URLs and local data URLs
+            function downloadImage(url, filename) {
+                if (url.startsWith('data:')) {
+                    // Local image (base64 data URL)
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    // External image - Use fetch to bypass CORS
+                    fetch(url)
+                        .then(response => response.blob())
+                        .then(blob => {
+                            const blobUrl = window.URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.href = blobUrl;
+                            link.download = filename;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            window.URL.revokeObjectURL(blobUrl);
+                        })
+                        .catch(err => {
+                            showNotification('Cannot download external images due to security restrictions. Please use your own photos.');
+                            console.error('Download error:', err);
+                        });
+                }
+                
+                // Show a notification
+                showNotification(`Downloading ${filename}...`);
+            }
+            
+            // Notification function
+            function showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                const bgColor = type === 'error' ? '#ff6b6b' : 'var(--primary-gold)';
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${bgColor};
+                    color: var(--dark-bg);
+                    padding: 15px 25px;
+                    border-radius: 5px;
+                    z-index: 10000;
+                    font-weight: 600;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                    animation: fadeInDown 0.3s ease-out;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.3s ease-out';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Add fadeOut animation for notifications
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateY(0); }
+                    to { opacity: 0; transform: translateY(-10px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add some animation to gallery items on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe gallery items after they're rendered
+            setTimeout(() => {
+                document.querySelectorAll('.photo-item').forEach(item => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    observer.observe(item);
+                });
+            }, 100);
+        });
+        
+        // LocalStorage functions
+        function savePhotos() {
+            // Filter out default photos for storage (only save custom uploaded photos)
+            const customPhotos = photoData.filter(p => p.id > 1000000000000);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(customPhotos));
+            } catch (e) {
+                showNotification('Failed to save to storage. Data may be too large.');
+                console.error('Storage error:', e);
+            }
+        }
+        
+        function loadPhotos() {
+            photoData = [...defaultPhotoData];
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    const customPhotos = JSON.parse(stored);
+                    photoData = [...defaultPhotoData, ...customPhotos];
+                } catch (e) {
+                    console.error('Error loading photos:', e);
+                }
+            }
+        }
+        
+        // Clear all custom photos function
+        function clearAllPhotos() {
+            if (confirm('Are you sure you want to delete all uploaded photos? This cannot be undone.')) {
+                photoData = [...defaultPhotoData];
+                localStorage.removeItem(STORAGE_KEY);
+                document.getElementById('photoCount').textContent = photoData.length + "+";
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    if (btn.dataset.filter === 'all') {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                const gallery = document.getElementById('photoGallery');
+                renderPhotosGlobal('all');
+                showNotification('All custom photos have been deleted');
+            }
+        }
+        
+        // Global render function for external access
+        function renderPhotosGlobal(filter) {
+            const gallery = document.getElementById('photoGallery');
+            const filteredPhotos = filter === 'all' 
+                ? photoData 
+                : photoData.filter(photo => photo.category.includes(filter));
+            
+            gallery.innerHTML = '';
+            
+            if (filteredPhotos.length === 0) {
+                gallery.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-gray); padding: 40px;">No photos found in this category.</p>';
+                return;
+            }
+            
+            filteredPhotos.forEach((photo, index) => {
+                const photoElement = document.createElement('div');
+                photoElement.className = 'photo-item';
+                photoElement.dataset.index = index;
+                photoElement.dataset.id = photo.id;
+                
+                photoElement.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.name}" loading="lazy">
+                    <div class="photo-info">
+                        <h4 class="photo-name">${photo.name}</h4>
+                        <p class="photo-caption">${photo.caption}</p>
+                    </div>
+                    <div class="photo-actions">
+                        <div class="action-btn zoom-btn" title="Zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <div class="action-btn download-btn" title="Download">
+                            <i class="fas fa-download"></i>
+                        </div>
+                    </div>
+                `;
+                
+                gallery.appendChild(photoElement);
+            });
+        }
+    </script>
+</body>
+</html>
